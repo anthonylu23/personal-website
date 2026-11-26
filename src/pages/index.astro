@@ -1,5 +1,5 @@
 ---
-import { ArrowDownRight, ChevronLeft, ChevronRight } from '@lucide/astro'
+import { ArrowRight, ChevronLeft, ChevronRight } from '@lucide/astro'
 import GitHubActivity from '../components/GitHubActivity.astro'
 import { Github } from '../components/icons/brand'
 import { contactMethods } from '../data/content'
@@ -10,12 +10,12 @@ const GITHUB_USERNAME = 'anthonylu23'
 
 <Base>
   <main
-    class="mx-auto flex max-w-4xl flex-col gap-10 px-4 pb-[calc(6rem+var(--safe-area-bottom,0px))] pt-[calc(8rem+var(--safe-area-top,0px))] lg:px-0"
+    class="mx-auto flex max-w-page flex-col gap-10 px-4 pb-[calc(3rem+var(--safe-area-bottom,0px))] pt-[var(--page-top)] lg:px-0"
   >
     <section id="home" class="flex scroll-mt-24 flex-col justify-center">
       <div class="space-y-8">
         <div class="animate-fade-up-1 space-y-6">
-          <h1 class="text-3xl font-semibold text-textPrimary text-balance md:text-4xl">Hi, I'm Anthony</h1>
+          <h1 class="text-3xl font-semibold tracking-tight text-textPrimary text-balance md:text-4xl">Hi, I'm Anthony</h1>
           <p class="text-base text-textSecondary">
             I'm currently an undergrad at NYU studying Computer Science, Data Science, and Math, interested in engineering and research.
           </p>
@@ -31,19 +31,18 @@ const GITHUB_USERNAME = 'anthonylu23'
               </li>
               <li>Reading about AI safety, alignment, and scaling.</li>
             </ul>
+            <p>
+              I'm always interested in learning, collaborating, or just a quick chat!
+            </p>
           </div>
         </div>
         <div data-scroller class="animate-fade-up-2 flex items-center gap-5">
           <a
-            href={`${import.meta.env.BASE_URL}Resume_AnthonyLu_NYC.pdf`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="focus-ring group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-textInverse shadow-glow transition hover:bg-accentHover"
+            href="/blog"
+            class="focus-ring group inline-flex shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3 font-mono text-sm font-semibold text-textInverse shadow-glow transition hover:bg-accentHover"
           >
-            Resume
-            <ArrowDownRight
-              class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
-            />
+            Writing
+            <ArrowRight class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </a>
           <button
             type="button"
