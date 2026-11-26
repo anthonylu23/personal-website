@@ -1,5 +1,6 @@
 import { BookOpen, Brain, CodeXml, Database, Layers, Mail, Server } from '@lucide/astro'
 import { Instagram, Linkedin } from '../components/icons/brand'
+import GoodreadsIcon from '../components/icons/GoodreadsIcon.astro'
 import SpotifyIcon from '../components/icons/SpotifyIcon.astro'
 import XIcon from '../components/icons/XIcon.astro'
 
@@ -280,7 +281,7 @@ export const contactMethods: ContactMethod[] = [
   {
     label: 'X',
     detail: '@anthxny245',
-    href: 'https://x.com/luanthony245',
+    href: 'https://x.com/anthxny245',
     icon: XIcon,
   },
   {
@@ -288,5 +289,11 @@ export const contactMethods: ContactMethod[] = [
     detail: 'Spotify profile',
     href: 'https://open.spotify.com/user/31r3dqo5busdm5pmkfwrpwpew6tm?si=13345562248243a4',
     icon: SpotifyIcon,
+  },
+  {
+    label: 'Goodreads',
+    detail: 'Goodreads profile',
+    href: 'https://www.goodreads.com/user/show/189129110-anthony-lu',
+    icon: GoodreadsIcon,
   },
 ]
