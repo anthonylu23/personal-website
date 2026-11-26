@@ -32,7 +32,7 @@ cache in `fetchContributions` only dedupes requests within a single page load.
   starts scrolled to the most recent week.
 - **Colors:** GitHub's levels 0–4 map to the site accent at increasing opacity
   (`bg-accent/30`, `/55`, `/80`, full), with level 0 as `bg-textSecondary/10`. The
-  colors follow the light/dark theme.
+  colors follow the theme (Day, Dusk/Dawn or Night).
 - **Tooltips:** each cell has a native `title`, e.g. "3 contributions on Oct 12, 2025".
   The grid has an `aria-label` with the yearly total.
 - **Loading:** the HTML ships a pulsing placeholder grid of the same size, to
@@ -45,7 +45,7 @@ cache in `fetchContributions` only dedupes requests within a single page load.
 
 - **Username:** `GITHUB_USERNAME` in `src/pages/index.astro` (also used for the GitHub icon link).
 - **Colors:** `LEVEL_CLASSES` in the script in `src/components/GitHubActivity.astro`.
-- **Card border:** `border-textSecondary/35` (the `border` token is too low-contrast against the light-mode background).
+- **Card border:** `border-textSecondary/35` (the `border` token is too low-contrast against the light Day and Dusk/Dawn backgrounds).
 
 ## Next steps
 

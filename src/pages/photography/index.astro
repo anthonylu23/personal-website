@@ -5,14 +5,14 @@ import Base from '../../layouts/Base.astro'
 
 <Base>
   <main class="min-h-screen">
-    <section class="relative z-10 bg-base px-4 pb-24 pt-[var(--nav-height)] md:px-8">
+    <section class="relative z-10 px-4 pb-24 pt-[var(--page-top)] md:px-8">
       <div class="mx-auto flex max-w-4xl flex-col gap-16">
         {
           gallery.map((item, index) => (
             <article
               class:list={[
                 'animate-rise-in flex w-full items-center',
-                index === 0 ? 'min-h-[calc(100vh-var(--nav-height))]' : 'min-h-[70vh] md:min-h-[85vh]',
+                index === 0 ? 'min-h-[calc(100vh-var(--content-top))]' : 'min-h-[70vh] md:min-h-[85vh]',
               ]}
               style={`animation-delay: ${Math.min(index * 80, 240)}ms`}
             >
@@ -23,7 +23,11 @@ import Base from '../../layouts/Base.astro'
                     alt={`${item.title} cover`}
                     loading={index === 0 ? 'eager' : 'lazy'}
                     decoding="async"
-                    class="animate-settle-in max-h-[85vh] w-auto max-w-full object-contain"
+                    class:list={[
+                      'animate-settle-in w-auto max-w-full object-contain',
+                      // The first photo fills the space below the navbar, stopping short of the fold.
+                      index === 0 ? 'max-h-[min(85vh,calc(100vh-var(--content-top)-var(--page-top)))]' : 'max-h-[85vh]',
+                    ]}
                   />
                   <div class="pointer-events-none absolute inset-0 z-10 bg-black/55 opacity-0 transition-opacity duration-500 group-focus-within:opacity-100 group-hover:opacity-100" />
                   <a

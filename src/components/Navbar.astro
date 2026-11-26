@@ -1,6 +1,7 @@
 ---
-import { Menu, Moon, Sun, X } from '@lucide/astro'
+import { Check, Menu, Moon, Sun, SunMoon, Sunset, X } from '@lucide/astro'
 import { BLOG_ENABLED, WRITING_NAV_VISIBLE } from '../config/features'
+import { MODE_LABELS, MODES, type ThemeMode } from '../lib/theme'
 
 type NavItem = { label: string; href: string }
 
@@ -12,19 +13,28 @@ const navItems: NavItem[] = [
   { label: 'Photography', href: '/photography' },
 ]
 
+const themeIcons: Record<ThemeMode, typeof Sun> = { auto: SunMoon, day: Sun, golden: Sunset, night: Moon }
+
 // No focus ring: keyboard focus is shown by the accent color on icon buttons
 // and the underline on text links.
 const iconButtonClass =
   'inline-flex items-center justify-center rounded-full p-2 text-textPrimary transition hover:text-accent focus-visible:text-accent focus-visible:outline-none'
 ---
 
+<!--
+  Sticky: it rests at the bottom of the sky, just above the page content
+  (margin-top: --nav-offset), scrolls up with the page, then sticks to the top.
+  Transparent at rest (data-state="top"), solid once stuck (data-state="solid");
+  see src/scripts/nav.ts.
+-->
 <header
   data-navbar
-  class="fixed inset-x-0 top-0 z-50 bg-base"
-  style="padding-top: calc(1rem + env(safe-area-inset-top, 0px)); padding-left: calc(1rem + env(safe-area-inset-left, 0px)); padding-right: calc(1rem + env(safe-area-inset-right, 0px));"
+  data-state="top"
+  class="sticky top-0 z-50 font-mono"
+  style="margin-top: var(--nav-offset); padding-top: env(safe-area-inset-top, 0px); padding-left: calc(1rem + env(safe-area-inset-left, 0px)); padding-right: calc(1rem + env(safe-area-inset-right, 0px));"
 >
-  <div class="relative mx-auto w-full max-w-4xl">
-    <div class="flex h-14 w-full items-center gap-4">
+  <div class="relative mx-auto w-full max-w-page">
+    <div class="flex h-16 w-full items-center gap-4">
       <a
         href="/"
         class="nav-underline truncate rounded text-base font-semibold tracking-tight text-textPrimary focus-visible:outline-none"
@@ -44,15 +54,39 @@ const iconButtonClass =
             ))
           }
         </nav>
-        <button type="button" class={iconButtonClass} data-theme-toggle aria-label="Toggle theme">
-          <Sun class="theme-icon-sun h-4 w-4" />
-          <Moon class="theme-icon-moon h-4 w-4" />
+        <button
+          type="button"
+          class={iconButtonClass}
+          data-theme-toggle
+          aria-haspopup="menu"
+          aria-controls="theme-menu"
+          aria-expanded="false"
+          aria-label="Theme"
+        >
+          {
+            MODES.map((mode) => {
+              const Icon = themeIcons[mode]
+              return <Icon data-theme-icon={mode} class="h-4 w-4" />
+            })
+          }
         </button>
       </div>
       <div class="ml-auto flex items-center gap-2 md:hidden">
-        <button type="button" class={iconButtonClass} data-theme-toggle aria-label="Toggle theme">
-          <Sun class="theme-icon-sun h-4 w-4" />
-          <Moon class="theme-icon-moon h-4 w-4" />
+        <button
+          type="button"
+          class={iconButtonClass}
+          data-theme-toggle
+          aria-haspopup="menu"
+          aria-controls="theme-menu"
+          aria-expanded="false"
+          aria-label="Theme"
+        >
+          {
+            MODES.map((mode) => {
+              const Icon = themeIcons[mode]
+              return <Icon data-theme-icon={mode} class="h-4 w-4" />
+            })
+          }
         </button>
         <button
           type="button"
@@ -66,6 +100,35 @@ const iconButtonClass =
           <X class="hidden h-5 w-5 group-aria-expanded:block" />
         </button>
       </div>
+    </div>
+    <!-- Theme menu, shared by the desktop and mobile theme buttons (src/scripts/theme.ts). -->
+    <div
+      id="theme-menu"
+      data-theme-menu
+      role="menu"
+      aria-label="Theme"
+      hidden
+      class="absolute right-0 top-[calc(100%+4px)] z-10 w-36 rounded-xl border border-border/20 bg-surface/80 p-0.5 backdrop-blur-lg"
+    >
+      {
+        MODES.map((mode) => {
+          const Icon = themeIcons[mode]
+          return (
+            <button
+              type="button"
+              role="menuitemradio"
+              aria-checked="false"
+              tabindex="-1"
+              data-theme-option={mode}
+              class="group flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-medium text-textPrimary/80 transition hover:bg-surface/60 hover:text-accent focus-visible:bg-surface/60 focus-visible:text-accent focus-visible:outline-none aria-checked:text-textPrimary"
+            >
+              <Icon class="h-3.5 w-3.5 shrink-0" />
+              <span class="flex-1">{MODE_LABELS[mode]}</span>
+              <Check class="h-3.5 w-3.5 shrink-0 text-accent opacity-0 group-aria-checked:opacity-100" />
+            </button>
+          )
+        })
+      }
     </div>
     <div
       id="mobile-menu"

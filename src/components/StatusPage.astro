@@ -6,11 +6,13 @@ type Props = {
 }
 
 const { code, message } = Astro.props
+// The main fills the space below the sky and navbar (Base.astro), so the
+// message is centred without the page scrolling.
 ---
 
-<main class="flex min-h-screen items-center justify-center px-4">
+<main class="flex min-h-[calc(100vh-var(--nav-offset)-var(--nav-height))] items-center justify-center px-4">
   <p class="text-sm text-textSecondary/60">
-    {code && <span class="text-textSecondary">{code}</span>}
+    {code && <span class="font-mono text-textSecondary">{code}</span>}
     {code && <span class="mx-3 text-textSecondary/30">|</span>}
     {message}
   </p>

@@ -2,11 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Three themes (src/lib/theme.ts): night (the default tokens below), golden
+   (Dusk/Dawn, amber) and day (sky blue). theme-boot.js sets data-theme. */
 :root {
   color-scheme: dark;
 }
 
-:root[data-theme="light"] {
+:root[data-theme="golden"],
+:root[data-theme="day"] {
   color-scheme: light;
 }
 
@@ -49,11 +52,38 @@ html {
     --safe-area-right: env(safe-area-inset-right, 0px);
     --safe-area-bottom: env(safe-area-inset-bottom, 0px);
     --safe-area-left: env(safe-area-inset-left, 0px);
-    /* Fixed navbar height: 1rem top padding + 3.5rem row (see Navbar.astro). */
-    --nav-height: calc(4.5rem + var(--safe-area-top));
+    /* Navbar height: a 4rem row (see Navbar.astro). */
+    --nav-height: calc(4rem + var(--safe-area-top));
+    /* The ASCII sky at the top of every page (see Sky.astro). */
+    --sky-height: calc(clamp(11rem, 22vw, 17rem) + var(--safe-area-top));
+    /* The sticky navbar rests just below the sky, past the busy part of its
+       fade, so the nav text sits on a calm background in every theme... The
+       header's own padding-top holds the top safe-area inset (it needs it once
+       stuck), and --sky-height already includes it, so take it off here or
+       notched phones would get it twice. */
+    --nav-offset: calc(var(--sky-height) + 1rem - var(--safe-area-top));
+    /* ...and page content starts this far below it. Tighter on phones. */
+    --page-top: clamp(1.75rem, 3vw, 2.5rem);
+    /* Where page content starts, for layouts sized against the viewport. */
+    --content-top: calc(var(--nav-offset) + var(--nav-height) + var(--page-top));
   }
 
-  :root[data-theme="light"] {
+  /* On desktop the sky also thins as the window gets shorter, so the whole
+     home page fits without scrolling: 43rem is roughly the home page below
+     the sky (navbar, content and bottom padding). It never drops below 6.5rem,
+     and tall windows keep the full sky. Phones keep the width-based height,
+     since their home page is longer than the screen anyway. If the home
+     page's content grows, raise 43rem to match. */
+  @media (min-width: 768px) {
+    :root {
+      --sky-height: calc(
+        min(clamp(11rem, 22vw, 17rem), max(6.5rem, 100vh - 43rem)) + var(--safe-area-top)
+      );
+    }
+  }
+
+  /* Dusk/Dawn: warm cream and amber. */
+  :root[data-theme="golden"] {
     --background: 40 30% 88%;
     --foreground: 24 15% 16%;
     --card: 38 20% 94%;
@@ -84,12 +114,63 @@ html {
     --text-inverse: 38 20% 94%;
   }
 
-  :root[data-theme="light"] h1,
-  :root[data-theme="light"] h2 {
+  /* Day: crisp cool white and a bright sky blue, to sit under a blue sky.
+     The blue is light, so text on it is dark navy (--text-inverse), and links
+     that are always blue use a deeper shade (see .prose-custom below). */
+  :root[data-theme="day"] {
+    --background: 210 30% 99%;
+    --foreground: 215 32% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 32% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 32% 15%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 215 45% 12%;
+    --secondary: 210 30% 94%;
+    --secondary-foreground: 215 32% 15%;
+    --muted: 210 25% 91%;
+    --muted-foreground: 215 12% 40%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 215 45% 12%;
+    --accent-hover: 199 89% 42%;
+    --glow: 199 89% 55%;
+    --destructive: 2 75% 46%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 212 24% 86%;
+    --border-neutral: 212 24% 86%;
+    --input: 212 24% 86%;
+    --ring: 199 89% 48%;
+    --base: 210 30% 99%;
+    --surface: 0 0% 100%;
+    --elevated: 210 30% 98%;
+    --text-primary: 215 32% 15%;
+    --text-secondary: 215 14% 38%;
+    --text-inverse: 215 45% 12%;
+  }
+
+  :root[data-theme="golden"] h1,
+  :root[data-theme="golden"] h2 {
     color: hsl(24 15% 14%);
   }
 
-  :root[data-theme="light"] .photography-hero-overlay {
+  :root[data-theme="day"] h1,
+  :root[data-theme="day"] h2 {
+    color: hsl(215 38% 12%);
+  }
+
+  /* The Day blue is too light for body text (about 2.7:1), so links and code
+     that are always blue use a deeper shade (5.2:1). */
+  :root[data-theme="day"] .prose-custom a,
+  :root[data-theme="day"] .prose-custom code {
+    color: hsl(201 90% 34%);
+  }
+
+  :root[data-theme="day"] .prose-custom a:hover {
+    color: hsl(201 90% 28%);
+  }
+
+  :root[data-theme="golden"] .photography-hero-overlay,
+  :root[data-theme="day"] .photography-hero-overlay {
     mix-blend-mode: normal;
     color: hsl(0 0% 16%);
     text-shadow: 0 2px 24px rgba(255, 255, 255, 0.9), 0 0 60px rgba(255, 255, 255, 0.5);
@@ -100,7 +181,7 @@ html {
   }
 
   body {
-    @apply min-h-screen bg-base text-textPrimary font-sans antialiased;
+    @apply min-h-screen bg-base text-textPrimary font-serif antialiased;
     background-image: none;
     min-height: 100vh;
   }
@@ -136,10 +217,45 @@ html {
     width: 100%;
   }
 
-  /* Theme toggle shows a sun in dark mode and a moon in light mode. The inline
-     script in Base.astro sets data-theme before paint, so there's no flash. */
-  :root[data-theme="light"] .theme-icon-sun,
-  :root:not([data-theme="light"]) .theme-icon-moon {
+  /* Navbar: transparent at rest over the sky, solid once it sticks. */
+  [data-navbar] {
+    transition: background-color 0.3s ease;
+  }
+
+  [data-navbar][data-state="solid"] {
+    background-color: hsl(var(--base));
+  }
+
+  /* The sky runs 5rem past --sky-height, behind the resting navbar, and fades
+     into the page along an eased curve, so there's no visible edge where it
+     ends. */
+  .sky {
+    --sky-fade: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 28%,
+      rgb(0 0 0 / 0.9) 38%,
+      rgb(0 0 0 / 0.74) 48%,
+      rgb(0 0 0 / 0.55) 58%,
+      rgb(0 0 0 / 0.36) 68%,
+      rgb(0 0 0 / 0.2) 78%,
+      rgb(0 0 0 / 0.08) 88%,
+      rgb(0 0 0 / 0.02) 95%,
+      transparent 100%
+    );
+    height: calc(var(--sky-height) + 5rem);
+    -webkit-mask-image: var(--sky-fade);
+    mask-image: var(--sky-fade);
+  }
+
+  /* The theme button shows the current mode's icon: sun-and-moon for
+     Realtime, sun for Day, sunset for Dusk/Dawn, moon for Night.
+     theme-boot.js sets data-theme-mode before paint. (Attribute selectors, as
+     Tailwind drops layer classes it can't find written out in the source.) */
+  :root:not([data-theme-mode="auto"]) [data-theme-icon="auto"],
+  :root:not([data-theme-mode="day"]) [data-theme-icon="day"],
+  :root:not([data-theme-mode="golden"]) [data-theme-icon="golden"],
+  :root:not([data-theme-mode="night"]) [data-theme-icon="night"] {
     display: none;
   }
 
@@ -148,43 +264,43 @@ html {
   }
 
   .prose-custom {
-    @apply text-base leading-relaxed text-textPrimary/90;
+    @apply text-base leading-[1.75] text-textPrimary/90;
   }
   .prose-custom h1 {
-    @apply mt-10 mb-4 text-2xl font-semibold text-textPrimary;
+    @apply mt-10 mb-4 text-2xl font-semibold tracking-tight text-textPrimary;
   }
   .prose-custom h2 {
-    @apply mt-8 mb-3 text-xl font-semibold text-textPrimary;
+    @apply mt-8 mb-3 text-xl font-semibold tracking-tight text-textPrimary;
   }
   .prose-custom h3 {
-    @apply mt-6 mb-2 text-lg font-semibold text-textPrimary;
+    @apply mt-6 mb-2 text-lg font-semibold tracking-tight text-textPrimary;
   }
   .prose-custom p {
-    @apply mb-4;
+    @apply mb-5;
   }
   .prose-custom a {
     @apply text-accent underline underline-offset-2 transition hover:text-accentHover;
   }
   .prose-custom ul {
-    @apply mb-4 ml-6 list-disc;
+    @apply mb-5 ml-6 list-disc;
   }
   .prose-custom ol {
-    @apply mb-4 ml-6 list-decimal;
+    @apply mb-5 ml-6 list-decimal;
   }
   .prose-custom li {
     @apply mb-1;
   }
   .prose-custom blockquote {
-    @apply my-4 border-l-2 border-accent/40 pl-4 italic text-textSecondary;
+    @apply my-5 border-l-2 border-accent/40 pl-4 italic text-textSecondary;
   }
   .prose-custom code {
-    @apply rounded bg-surface px-1.5 py-0.5 text-sm text-accent;
+    @apply rounded bg-surface px-1.5 py-0.5 font-mono text-[0.85em] text-accent;
   }
   .prose-custom pre {
-    @apply my-4 overflow-x-auto rounded-lg bg-surface p-4;
+    @apply my-5 overflow-x-auto rounded-lg bg-surface p-4;
   }
   .prose-custom pre code {
-    @apply bg-transparent p-0;
+    @apply bg-transparent p-0 font-mono text-sm leading-relaxed;
   }
   .prose-custom img {
     @apply my-6 rounded-lg;

@@ -3,6 +3,10 @@ export default {
   content: ['./src/**/*.{astro,html,js,ts,md}'],
   theme: {
     extend: {
+      // Width of the navbar and page column (blog posts use the narrower max-w-2xl).
+      maxWidth: {
+        page: '50rem',
+      },
       colors: {
         base: 'hsl(var(--base))',
         surface: 'hsl(var(--surface))',
@@ -48,7 +52,8 @@ export default {
         ring: 'hsl(var(--ring))',
       },
       fontFamily: {
-        sans: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        serif: ['"IBM Plex Serif"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       boxShadow: {
         glow: '0 20px 45px hsl(var(--glow) / 0.35)',

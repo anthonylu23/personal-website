@@ -1,0 +1,14 @@
+---
+// The ASCII sky at the top of the page (see docs/sky.md). It sits behind the
+// navbar and page content and scrolls away with them.
+---
+
+<div data-sky aria-hidden="true" class="sky pointer-events-none absolute inset-x-0 top-0 select-none">
+  <canvas class="block h-full w-full"></canvas>
+</div>
+
+<script>
+  import { initSky } from '../scripts/sky'
+
+  initSky()
+</script>
