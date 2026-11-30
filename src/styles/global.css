@@ -114,38 +114,36 @@ html {
     --text-inverse: 38 20% 94%;
   }
 
-  /* Day: crisp cool white and a bright sky blue, to sit under a blue sky.
-     The blue is light, so text on it is dark navy (--text-inverse), and links
-     that are always blue use a deeper shade (see .prose-custom below). */
+  /* Day: crisp alabaster and a deeper cerulean/cobalt blue, to sit under a blue sky. */
   :root[data-theme="day"] {
-    --background: 210 30% 99%;
-    --foreground: 215 32% 15%;
-    --card: 0 0% 100%;
-    --card-foreground: 215 32% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 32% 15%;
-    --primary: 199 89% 48%;
-    --primary-foreground: 215 45% 12%;
-    --secondary: 210 30% 94%;
-    --secondary-foreground: 215 32% 15%;
-    --muted: 210 25% 91%;
+    --background: 210 18% 96.5%;
+    --foreground: 215 28% 16%;
+    --card: 210 20% 99%;
+    --card-foreground: 215 28% 16%;
+    --popover: 210 20% 99%;
+    --popover-foreground: 215 28% 16%;
+    --primary: 214 75% 44%;
+    --primary-foreground: 210 20% 98%;
+    --secondary: 210 16% 91%;
+    --secondary-foreground: 215 28% 16%;
+    --muted: 210 15% 89%;
     --muted-foreground: 215 12% 40%;
-    --accent: 199 89% 48%;
-    --accent-foreground: 215 45% 12%;
-    --accent-hover: 199 89% 42%;
-    --glow: 199 89% 55%;
+    --accent: 214 75% 44%;
+    --accent-foreground: 210 20% 98%;
+    --accent-hover: 214 78% 38%;
+    --glow: 214 75% 48%;
     --destructive: 2 75% 46%;
     --destructive-foreground: 0 0% 98%;
-    --border: 212 24% 86%;
-    --border-neutral: 212 24% 86%;
-    --input: 212 24% 86%;
-    --ring: 199 89% 48%;
-    --base: 210 30% 99%;
-    --surface: 0 0% 100%;
-    --elevated: 210 30% 98%;
-    --text-primary: 215 32% 15%;
-    --text-secondary: 215 14% 38%;
-    --text-inverse: 215 45% 12%;
+    --border: 213 16% 84%;
+    --border-neutral: 213 16% 84%;
+    --input: 213 16% 84%;
+    --ring: 214 75% 44%;
+    --base: 210 18% 96.5%;
+    --surface: 210 20% 99%;
+    --elevated: 210 18% 95%;
+    --text-primary: 215 28% 16%;
+    --text-secondary: 215 12% 39%;
+    --text-inverse: 210 20% 98%;
   }
 
   :root[data-theme="golden"] h1,
@@ -155,18 +153,7 @@ html {
 
   :root[data-theme="day"] h1,
   :root[data-theme="day"] h2 {
-    color: hsl(215 38% 12%);
-  }
-
-  /* The Day blue is too light for body text (about 2.7:1), so links and code
-     that are always blue use a deeper shade (5.2:1). */
-  :root[data-theme="day"] .prose-custom a,
-  :root[data-theme="day"] .prose-custom code {
-    color: hsl(201 90% 34%);
-  }
-
-  :root[data-theme="day"] .prose-custom a:hover {
-    color: hsl(201 90% 28%);
+    color: hsl(215 34% 13%);
   }
 
   :root[data-theme="golden"] .photography-hero-overlay,
