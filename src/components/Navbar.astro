@@ -8,7 +8,6 @@ type NavItem = { label: string; href: string }
 const navItems: NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Projects', href: '/projects' },
-  { label: 'Stack', href: '/stack' },
   ...(BLOG_ENABLED && WRITING_NAV_VISIBLE ? [{ label: 'Writing', href: '/blog' }] : []),
   { label: 'Photography', href: '/photography' },
 ]
